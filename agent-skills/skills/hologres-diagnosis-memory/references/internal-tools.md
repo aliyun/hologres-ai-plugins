@@ -32,7 +32,6 @@ holo oncall common oom {instance_id}
 ```bash
 holo oncall common coredumps {instance_id}
 # Jeprof 结果通常也通过 coredumps/oom 接口获取
-# 或通过 ABM 诊断页查看：https://abm.alibaba-inc.com/abm/#/holo/analyse/
 ```
 
 ### 输出字段
