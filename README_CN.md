@@ -15,6 +15,7 @@ hologres-ai-plugins/
     │   ├── hologres-query-optimizer/      # 查询执行计划分析技能
     │   ├── hologres-slow-query-analysis/  # 慢查询诊断技能
     │   ├── hologres-schema-generator/     # DDL 建表专家技能
+    │   ├── hologres-elasticsearch-migration-skill/ # Elasticsearch 表结构与查询迁移
     │   ├── hologres-privileges/           # 权限管理技能
     │   ├── hologres-uv-compute/           # UV/PV 去重计算技能
     │   ├── hologres-bsi-profile-analysis/ # BSI 画像分析技能
@@ -196,6 +197,14 @@ Hologres DDL 建表专家，生成优化的建表语句：
 - 索引配置（distribution_key、clustering_key、bitmap_columns、event_time_column）
 - 分区表设计（物理分区 / 逻辑分区）
 - 数据类型推荐和 Schema 优化
+
+#### hologres-elasticsearch-migration-skill
+
+将 Elasticsearch Mapping 转为 Hologres 建表和建索引 DDL，并将 Query DSL 转为查询已有表或新建表的 SQL。技能会说明匹配、评分、排序和聚合的语义差异，并给出目标实例的执行计划核验方法。
+
+在安装器中勾选 `hologres-elasticsearch-migration-skill`，然后在 Agent 中输入类似的请求。
+
+> 用 hologres-elasticsearch-migration-skill 把 `mapping.json` 和 `search.json` 转成查询 Hologres 5.1 上 `public.documents` 的 SQL。`schema.sql` 中有现有的表与索引定义。请保留过滤、排序和聚合语义，给出绑定参数类型和执行计划的核验方法。
 
 #### hologres-privileges
 

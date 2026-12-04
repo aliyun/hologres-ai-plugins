@@ -10,6 +10,7 @@ An interactive installer that distributes Hologres AI agent skills to various AI
 | `hologres-query-optimizer` | `hologres-cli` | Enables AI agents to analyze and optimize Hologres SQL query execution plans |
 | `hologres-slow-query-analysis` | `hologres-cli` | Equips AI agents to diagnose slow/failed queries using `hologres.hg_query_log` |
 | `hologres-schema-generator` | `hologres-cli` | Hologres DDL schema design and table creation expert — storage format selection, index configuration, partition design |
+| `hologres-elasticsearch-migration-skill` | — | Converts Elasticsearch mappings and Query DSL to Hologres DDL and SQL, with semantic and execution-plan checks |
 | `hologres-privileges` | `hologres-cli` | Hologres privilege management using PostgreSQL standard GRANT/REVOKE authorization model |
 | `hologres-uv-compute` | `hologres-cli` | Real-time UV/PV computation pipelines using Dynamic Tables and RoaringBitmap |
 | `hologres-bsi-profile-analysis` | `hologres-cli` | BSI (Bit-Sliced Index) based user profile analysis — tag computation, crowd targeting, GMV analysis |
@@ -20,7 +21,7 @@ An interactive installer that distributes Hologres AI agent skills to various AI
 | `hologres-daily-report` | `hologres-cli` | Daily ops diagnosis report — opinionated "diagnostic conclusion + root cause + action recommendation" report across 6 dimensions (health, availability, compute, SQL perf, cost governance, capacity forecast) |
 | `hologres-knowledge-base` | `hologres-cli` | Search & RAG knowledge base — full-text inverted index (Tantivy + BM25), HGraph vector index, hybrid retrieval (vector + BM25 + scalar) in one SQL, optional embedding via Hologres `ai_gen()` or `holo-search-sdk` |
 
-> **Note:** All skills except `hologres-cli` depend on it as the foundational skill. SQL execution, GUC management, and data operations are performed through CLI commands. Install `hologres-cli` skill first.
+> Install `hologres-cli` when a selected skill lists it as a dependency. Elasticsearch migration can generate DDL and SQL from the supplied files and target version without a database connection.
 
 ## Supported AI Tools
 
@@ -78,6 +79,7 @@ $ hologres-agent-skills
   ● hologres-query-optimizer
   ● hologres-slow-query-analysis
   ● hologres-schema-generator
+  ○ hologres-elasticsearch-migration-skill
   ● hologres-privileges
   ● hologres-uv-compute
   ● hologres-bsi-profile-analysis
@@ -209,6 +211,7 @@ agent-skills/
 │   ├── hologres-query-optimizer/
 │   ├── hologres-slow-query-analysis/
 │   ├── hologres-schema-generator/
+│   ├── hologres-elasticsearch-migration-skill/
 │   ├── hologres-privileges/
 │   ├── hologres-uv-compute/
 │   ├── hologres-bsi-profile-analysis/

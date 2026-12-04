@@ -40,6 +40,7 @@ AVAILABLE_SKILLS = [
     "hologres-query-optimizer",
     "hologres-slow-query-analysis",
     "hologres-schema-generator",
+    "hologres-elasticsearch-migration-skill",
     "hologres-privileges",
     "hologres-uv-compute",
     "hologres-bsi-profile-analysis",

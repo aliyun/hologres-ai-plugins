@@ -1,0 +1,16 @@
+{
+  "name": "hologres-elasticsearch-migration-skill",
+  "version": "1.0.0",
+  "description": "将 Elasticsearch（ES）Mapping、Query DSL 和聚合迁移到 Hologres。适用于将 Mapping 转为建表和全文索引 DDL、将 DSL 转为查询已有表的 SQL、同时建模并迁移查询，以及审阅迁移后的语义、版本条件和执行计划。 Triggers: \"ES 迁移到 Hologres\", \"Elasticsearch 迁移\", \"Mapping 转 DDL\", \"Query DSL 转 SQL\", \"Elasticsearch to Hologres migration\", \"convert ES mapping to DDL\", \"convert Elasticsearch DSL to SQL\".",
+  "files": [
+    "SKILL.md",
+    "VERSION",
+    "references/"
+  ],
+  "publishConfig": {
+    "registry": "https://contextlab.alibaba-inc.com/skill"
+  },
+  "aoneKit": {
+    "generated": true
+  }
+}

@@ -10,6 +10,7 @@
 | `hologres-query-optimizer` | `hologres-cli` | 使 AI Agent 能够分析和优化 Hologres SQL 查询执行计划 |
 | `hologres-slow-query-analysis` | `hologres-cli` | 使 AI Agent 能够通过 `hologres.hg_query_log` 系统表诊断慢查询和失败查询 |
 | `hologres-schema-generator` | `hologres-cli` | Hologres DDL 建表专家 — 存储格式选择、索引配置、分区表设计、数据类型推荐 |
+| `hologres-elasticsearch-migration-skill` | — | 将 Elasticsearch Mapping 和 Query DSL 转为 Hologres DDL 和 SQL，并给出语义和执行计划核验方法 |
 | `hologres-privileges` | `hologres-cli` | Hologres 权限管理 — 基于 PostgreSQL 标准 GRANT/REVOKE 授权模型的细粒度访问控制 |
 | `hologres-uv-compute` | `hologres-cli` | 基于 Dynamic Table + RoaringBitmap 的实时 UV/PV 去重计算方案 |
 | `hologres-bsi-profile-analysis` | `hologres-cli` | 基于 BSI（位切片索引）的用户画像分析 — 标签计算、人群圈选、GMV 分析 |
@@ -20,7 +21,7 @@
 | `hologres-daily-report` | `hologres-cli` | 运维诊断日报 — 输出"诊断结论 + 根因解释 + 行动建议"型每日巡检报告，覆盖实例健康、可用性、计算资源、SQL 性能、成本治理、容量预测六大维度 |
 | `hologres-knowledge-base` | `hologres-cli` | 检索与 RAG 知识库 — 全文倒排索引（Tantivy + BM25）、HGraph 向量索引、单条 SQL 内完成向量 + BM25 + 标量混合检索；embedding 可走服务端 `ai_gen()` 或客户端 `holo-search-sdk` |
 
-> **说明：** 除 `hologres-cli` 外，其他所有技能均依赖它作为基础技能。SQL 执行、GUC 参数管理、数据操作等均通过 CLI 命令完成。请优先安装 `hologres-cli` 技能。
+> 选中的技能若在表中列出了 `hologres-cli` 依赖，请一并安装。Elasticsearch 迁移技能可根据提供的文件和目标版本离线生成 DDL 和 SQL。
 
 ## 支持的 AI 工具
 
@@ -78,6 +79,7 @@ $ hologres-agent-skills
   ● hologres-query-optimizer
   ● hologres-slow-query-analysis
   ● hologres-schema-generator
+  ○ hologres-elasticsearch-migration-skill
   ● hologres-privileges
   ● hologres-uv-compute
   ● hologres-bsi-profile-analysis
@@ -207,6 +209,7 @@ agent-skills/
 │   ├── hologres-query-optimizer/
 │   ├── hologres-slow-query-analysis/
 │   ├── hologres-schema-generator/
+│   ├── hologres-elasticsearch-migration-skill/
 │   ├── hologres-privileges/
 │   ├── hologres-uv-compute/
 │   ├── hologres-bsi-profile-analysis/

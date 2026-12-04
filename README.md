@@ -15,6 +15,7 @@ hologres-ai-plugins/
     │   ├── hologres-query-optimizer/      # Query execution plan analysis skill
     │   ├── hologres-slow-query-analysis/  # Slow query diagnosis skill
     │   ├── hologres-schema-generator/     # DDL schema design expert skill
+    │   ├── hologres-elasticsearch-migration-skill/ # Elasticsearch mapping and query migration
     │   ├── hologres-privileges/           # Privilege management skill
     │   ├── hologres-uv-compute/           # UV/PV deduplication skill
     │   ├── hologres-bsi-profile-analysis/ # BSI profile analysis skill
@@ -196,6 +197,14 @@ Hologres DDL schema design and table creation expert:
 - Index configuration (distribution_key, clustering_key, bitmap_columns, event_time_column)
 - Partition table design (physical / logical partitions)
 - Data type recommendations and schema optimization
+
+#### hologres-elasticsearch-migration-skill
+
+Converts Elasticsearch mappings to Hologres table and index DDL, and Query DSL to SQL for existing or newly designed tables. It reports differences in matching, scoring, sorting, and aggregation, and provides checks for the target execution plan.
+
+Select `hologres-elasticsearch-migration-skill` in the installer, then give your agent a request like this.
+
+> Use hologres-elasticsearch-migration-skill to convert `mapping.json` and `search.json` to SQL for `public.documents` on Hologres 5.1. The table and index definitions are in `schema.sql`. Preserve filtering, sorting, and aggregation, and include bound parameter types and an execution-plan check.
 
 #### hologres-privileges
 
